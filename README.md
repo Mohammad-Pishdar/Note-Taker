@@ -1,38 +1,36 @@
 # Note Taker
 
-  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Mohammad-Pishdar/employee_summary_template_engine/blob/master/LICENSE)
+A single-user notebook with search, color labels, light and dark modes, and a responsive editor. Originally built for the University of Sydney coding bootcamp.
 
-  ## Description
-  This application can be used to write, save, and delete notes. This application will use an express backend and save and retrieve note data from a JSON file.
+![Note Taker showing a mountain trip note and searchable sidebar](preview.png)
 
-  ## Table of contents
-  
-  * [Installation](#installation)
-  * [Usage](#usage)
-  * [License](#license)
-  * [Contributing](#contributing)
-  * [Questions](#questions)
-  
+## Try it without installing anything
 
-  ## Installation
+Download and unzip the repository, then open `public/index.html` in a modern browser. Enter a title and some text, choose a color and select **Save note**. Select any saved note to edit it. Use **Ctrl/Cmd + S** to save and **/** outside the editor to search.
 
-  This app has been deployed as a full stack web app on Heroku servers so all you need to do is navigate to the URL address of this app https://powerful-falls-26522.herokuapp.com/ and start using it. 
+The static version uses browser storage. It does not sync with the server or other devices. Local file storage varies by browser, and clearing site data removes notes. Use sample content, not sensitive information.
 
-  ## Usage
+## Run the full app
 
-  This app lets the user to keep track of a lot of information by writing and saving notes. Each note includes a title and a text that could be saved by clicking the save button when the user finishes writing it. All the written notes will be displayed on a list at the left hand side of the app. The user can click on any note to take a look at it and each note also has a delete button to remove it from the list. You can see a demo of the app below.
+Install Node.js 24 LTS (24.2 or newer) or 26. From the repository directory:
 
-  ![animated gif to show how note taker app works](https://github.com/Mohammad-Pishdar/Note-Taker/blob/master/record.gif)
+```sh
+npm ci
+npm start
+```
 
-  ## License
+Open <http://127.0.0.1:3000>. Set `PORT` to change the port. Express listens on the loopback interface only. This is a local app without accounts or access controls, not a shared web service.
 
-  This application uses MIT License
+The local app stores notes in `db/notes.sqlite` using Node's built-in SQLite. No database installation or API key is required. Stop the server before copying the database for backup. The file is excluded from Git.
 
-  ## Contributing
+**Upgrading from the original version:** Back up `db/db.json` before starting. The first database initialization imports the array of notes in one transaction, assigns new IDs and leaves the JSON file untouched. If the import fails, fix the JSON and restart. Do not commit personal notes in the legacy file.
 
-  This project was written by me as a homework activity for my Web Development Coding Bootcamp at the University of Sydney.
+## Publish the browser version
 
-  ## Questions
+In **Settings → Pages**, select **GitHub Actions** as the source. The **Publish browser notebook** workflow uploads only `public/` when the site changes on `master`. To deploy manually after enabling Pages, run it from **Actions** on `master` and open the deployment URL. The SQLite database and API are not published.
 
-  For further information please visit my [Github profile](https://github.com/Mohammad-Pishdar). If you have any questions send an email to mohpish@gmail.com.
+## Development
 
+Run `npm test` to exercise the HTTP API with temporary databases, including restart persistence, duplicate titles and legacy imports. CI runs on Node 24 and 26 and checks production dependencies. Dependabot checks npm packages and GitHub Actions weekly.
+
+[MIT License](LICENSE)

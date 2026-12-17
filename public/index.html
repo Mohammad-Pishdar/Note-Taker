@@ -1,28 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Note Taker</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/4.1.3/flatly/bootstrap.min.css" />
-</head>
-
-<body>
-  <nav class="navbar navbar-dark bg-dark">
-    <a class="navbar-brand" href="/">Note Taker
-    </a>
-  </nav>
-  <div class="container">
-    <div style="margin-top: 80px;" class="jumbotron text-center">
-      <h1 class="display-4">Note Taker <span role="img" aria-label="Memo">📝</span></h1>
-      <h4 class="mt-4">Take notes with Express</h4>
-      <a class="btn btn-primary btn-lg mt-4" href="/notes" role="button">Get Started</a>
-    </div>
-  </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="/assets/js/index.js"></script>
-</body>
-
+<!doctype html>
+<html lang="en" data-storage="browser">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Note Taker</title>
+    <link rel="icon" href="./assets/mark.svg">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <script defer src="./assets/js/index.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1><img src="./assets/mark.svg" alt="" width="38" height="38">Note Taker</h1>
+      <div class="actions">
+        <button id="theme" aria-label="Dark mode" aria-pressed="false" title="Dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg>
+        </button>
+        <button id="new" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          New note
+        </button>
+      </div>
+    </header>
+    <main>
+      <aside aria-label="Notebook">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="search" aria-label="Search notes" placeholder="Search notes">
+          <kbd>/</kbd>
+        </label>
+        <h2>All notes <span id="count"></span></h2>
+        <div id="list"></div>
+        <small class="storage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+          <span id="location">Stored in this browser</span>
+        </small>
+      </aside>
+      <form id="editor" aria-label="Note editor">
+        <div class="landscape"></div>
+        <div class="toolbar">
+          <fieldset aria-label="Note color">
+            <input type="radio" name="color" value="sage" aria-label="Sage" checked>
+            <input type="radio" name="color" value="gold" aria-label="Gold">
+            <input type="radio" name="color" value="coral" aria-label="Coral">
+            <input type="radio" name="color" value="blue" aria-label="Blue">
+            <input type="radio" name="color" value="lilac" aria-label="Lilac">
+          </fieldset>
+          <div class="actions">
+            <button type="button" id="delete" aria-label="Delete note" title="Delete note" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>
+            </button>
+            <button id="save" class="primary" disabled title="Save note (Ctrl or Cmd + S)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+              Save note
+            </button>
+          </div>
+        </div>
+        <input id="title" type="text" placeholder="Untitled note" aria-label="Note title" maxlength="120" required>
+        <textarea id="text" aria-label="Note text" placeholder="Start writing here…" maxlength="40000" required></textarea>
+        <footer>
+          <span id="status" role="status">Opening notebook…</span>
+          <span id="words"></span>
+        </footer>
+      </form>
+    </main>
+    <noscript>Enable JavaScript to open your notebook.</noscript>
+  </body>
 </html>
