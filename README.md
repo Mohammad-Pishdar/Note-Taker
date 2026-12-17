@@ -6,6 +6,8 @@ A single-user notebook with search, color labels, light and dark modes, and a re
 
 ## Try it without installing anything
 
+[Open the live browser demo](https://mohammad-pishdar.github.io/Note-Taker/).
+
 Download and unzip the repository, then open `public/index.html` in a modern browser. Enter a title and some text, choose a color and select **Save note**. Select any saved note to edit it. Use **Ctrl/Cmd + S** to save and **/** outside the editor to search.
 
 The static version uses browser storage. It does not sync with the server or other devices. Local file storage varies by browser, and clearing site data removes notes. Use sample content, not sensitive information.
